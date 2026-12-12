@@ -1,5 +1,10 @@
 
-from produtos.servico import cadastrar_produto, listar_produtos
+from produtos.servico import (
+    cadastrar_produto,
+    listar_produtos,
+    atualizar_produto,
+    excluir_produto
+)
 
 print("=== SISTEMA DE CONTROLE DE ESTOQUE ===")
 
@@ -46,26 +51,20 @@ while True:
         print("\n=== ATUALIZAR PRODUTO ===")
 
         nome_busca = input("Digite o nome do produto: ")
+        novo_preco = float(input("Digite o novo preço: "))
+        nova_quantidade = int(input("Digite a nova quantidade: "))
 
-        encontrado = False
+        resultado = atualizar_produto(
+            produtos,
+            nome_busca,
+            novo_preco,
+            nova_quantidade
+        )
 
-        for produto in produtos:
-
-            if produto["nome"] == nome_busca:
-
-                novo_preco = float(input("Digite o novo preço: "))
-                nova_quantidade = int(input("Digite a nova quantidade: "))
-
-                produto["preco"] = novo_preco
-                produto["quantidade"] = nova_quantidade
-
-                print("\nProduto atualizado com sucesso!")
-
-                encontrado = True
-                break
-
-        if encontrado == False:
-            print("Produto não encontrado.")
+        if resultado:
+            print("\nProduto atualizado com sucesso!")
+        else:
+            print("\nProduto não encontrado.")
 
     # EXCLUIR PRODUTO
     elif opcao == "4":
@@ -74,21 +73,12 @@ while True:
 
         nome_busca = input("Digite o nome do produto que deseja excluir: ")
 
-        encontrado = False
+        resultado = excluir_produto(produtos, nome_busca)
 
-        for produto in produtos:
-
-            if produto["nome"] == nome_busca:
-
-                produtos.remove(produto)
-
-                print("\nProduto excluído com sucesso!")
-
-                encontrado = True
-                break
-
-        if encontrado == False:
-            print("Produto não encontrado.")
+        if resultado:
+            print("\nProduto excluído com sucesso!")
+        else:
+            print("\nProduto não encontrado.")
 
     # SAIR DO SISTEMA
     elif opcao == "5":
@@ -98,3 +88,4 @@ while True:
 
     else:
         print("\nOpção inválida! Tente novamente.")
+
