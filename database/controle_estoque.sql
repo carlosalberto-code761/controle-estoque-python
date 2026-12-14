@@ -1,0 +1,26 @@
+-- PROJETO: CONTROLE DE ESTOQUE
+-- BANCO DE DADOS: SQL SERVER
+
+USE controle_estoque;
+GO
+
+-- CRIACAO DA TABELA DE PRODUTOS
+
+CREATE TABLE produtos (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    quantidade INT NOT NULL
+);
+GO
+
+-- CADASTRO DE PRODUTO
+
+INSERT INTO produtos (nome, preco, quantidade)
+VALUES ('Teclado', 120.50, 10);
+GO
+
+-- CONSULTA DOS PRODUTOS CADASTRADOS
+
+SELECT * FROM produtos;
+GO
