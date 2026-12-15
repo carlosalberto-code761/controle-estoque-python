@@ -1,48 +1,32 @@
 
-def cadastrar_produto(produtos, nome, preco, quantidade):
-
-    produto = {
-        "nome": nome,
-        "preco": preco,
-        "quantidade": quantidade
-    }
-
-    produtos.append(produto)
-
-    return produto
+from produtos.repositorio import (
+    cadastrar_produto as cadastrar_no_banco,
+    listar_produtos as listar_do_banco,
+    atualizar_produto as atualizar_no_banco,
+    excluir_produto as excluir_do_banco
+)
 
 
-def listar_produtos(produtos):
+def cadastrar_produto(nome, preco, quantidade):
 
-    for produto in produtos:
-        print("Nome:", produto["nome"])
-        print("Preço:", produto["preco"])
-        print("Quantidade:", produto["quantidade"])
-        print("----------------------")
+    cadastrar_no_banco(nome, preco, quantidade)
 
 
-def atualizar_produto(produtos, nome_busca, novo_preco, nova_quantidade):
+def listar_produtos():
 
-    for produto in produtos:
-
-        if produto["nome"] == nome_busca:
-
-            produto["preco"] = novo_preco
-            produto["quantidade"] = nova_quantidade
-
-            return True
-
-    return False
+    return listar_do_banco()
 
 
-def excluir_produto(produtos, nome_busca):
+def atualizar_produto(id_produto, nome, preco, quantidade):
 
-    for produto in produtos:
+    return atualizar_no_banco(
+        id_produto,
+        nome,
+        preco,
+        quantidade
+    )
 
-        if produto["nome"] == nome_busca:
 
-            produtos.remove(produto)
+def excluir_produto(id_produto):
 
-            return True
-
-    return False
+    return excluir_do_banco(id_produto)
