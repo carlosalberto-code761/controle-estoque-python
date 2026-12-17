@@ -9,7 +9,7 @@ from produtos.repositorio import (
 
 def cadastrar_produto(nome, preco, quantidade):
 
-    cadastrar_no_banco(nome, preco, quantidade)
+    return cadastrar_no_banco(nome, preco, quantidade)
 
 
 def listar_produtos():
@@ -30,3 +30,4 @@ def atualizar_produto(id_produto, nome, preco, quantidade):
 def excluir_produto(id_produto):
 
     return excluir_do_banco(id_produto)
+

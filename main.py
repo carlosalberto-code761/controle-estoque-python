@@ -27,26 +27,32 @@ while True:
         preco = float(input("Preço do produto: "))
         quantidade = int(input("Quantidade: "))
 
-        cadastrar_produto(nome, preco, quantidade)
+        resposta = cadastrar_produto(nome, preco, quantidade)
 
-        print("\nProduto cadastrado com sucesso!")
+        print("\n" + resposta["mensagem"])
 
     elif opcao == "2":
 
         print("\n=== LISTA DE PRODUTOS ===")
 
-        produtos = listar_produtos()
+        resposta = listar_produtos()
 
-        if not produtos:
-            print("Nenhum produto cadastrado.")
+        print("\n" + resposta["mensagem"])
 
-        else:
-            for produto in produtos:
-                print("----------------------")
-                print("ID:", produto["id"])
-                print("Nome:", produto["nome"])
-                print("Preço:", produto["preco"])
-                print("Quantidade:", produto["quantidade"])
+        if resposta["sucesso"]:
+
+            produtos = resposta["dados"]
+
+            if not produtos:
+                print("Nenhum produto cadastrado.")
+
+            else:
+                for produto in produtos:
+                    print("----------------------")
+                    print("ID:", produto["id"])
+                    print("Nome:", produto["nome"])
+                    print("Preço:", produto["preco"])
+                    print("Quantidade:", produto["quantidade"])
 
     elif opcao == "3":
 
@@ -57,17 +63,14 @@ while True:
         preco = float(input("Novo preço: "))
         quantidade = int(input("Nova quantidade: "))
 
-        atualizado = atualizar_produto(
+        resposta = atualizar_produto(
             id_produto,
             nome,
             preco,
             quantidade
         )
 
-        if atualizado:
-            print("\nProduto atualizado com sucesso!")
-        else:
-            print("\nProduto não encontrado.")
+        print("\n" + resposta["mensagem"])
 
     elif opcao == "4":
 
@@ -75,12 +78,18 @@ while True:
 
         id_produto = int(input("Digite o ID do produto: "))
 
-        excluido = excluir_produto(id_produto)
+        confirmacao = input(
+            "Tem certeza que deseja excluir este produto? (S/N): "
+        )
 
-        if excluido:
-            print("\nProduto excluído com sucesso!")
+        if confirmacao.upper() == "S":
+
+            resposta = excluir_produto(id_produto)
+
+            print("\n" + resposta["mensagem"])
+
         else:
-            print("\nProduto não encontrado.")
+            print("\nExclusão cancelada.")
 
     elif opcao == "5":
 
@@ -89,4 +98,6 @@ while True:
 
     else:
         print("\nOpção inválida. Tente novamente.")
+
+
 
