@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "9acf7aca-f659-44fb-8718-9e88c6c1cc59",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56040220",
+    "_collection_link": "https://go.postman.co/collection/56040220-9acf7aca-f659-44fb-8718-9e88c6c1cc59?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nome\": \"Headset Gamer\",\r\n    \"preco\": 199.90,\r\n    \"quantidade\": 8\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/produtos/.",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "produtos",
+            "."
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/produtos/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "produtos",
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 18 Dec 2026 02:08:52 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "243"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"sucesso\": true,\n  \"mensagem\": \"Produtos consultados com sucesso.\",\n  \"dados\": [\n    {\n      \"id\": 1,\n      \"nome\": \"Teclado\",\n      \"preco\": 120.5,\n      \"quantidade\": 10\n    },\n    {\n      \"id\": 6,\n      \"nome\": \"Mouse\",\n      \"preco\": 50,\n      \"quantidade\": 5\n    },\n    {\n      \"id\": 7,\n      \"nome\": \"Teclado Gamer\",\n      \"preco\": 150,\n      \"quantidade\": 10\n    }\n  ]\n}"
+        },
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Headset Gamer Pro\",\r\n    \"preco\": 249.90,\r\n    \"quantidade\": 12\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/produtos/1002",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "produtos",
+                "1002"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 18 Dec 2026 02:40:05 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "243"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"sucesso\": true,\n  \"mensagem\": \"Produtos consultados com sucesso.\",\n  \"dados\": [\n    {\n      \"id\": 1,\n      \"nome\": \"Teclado\",\n      \"preco\": 120.5,\n      \"quantidade\": 10\n    },\n    {\n      \"id\": 6,\n      \"nome\": \"Mouse\",\n      \"preco\": 50,\n      \"quantidade\": 5\n    },\n    {\n      \"id\": 7,\n      \"nome\": \"Teclado Gamer\",\n      \"preco\": 150,\n      \"quantidade\": 10\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Excluir Produto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/produtos/1002",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "produtos",
+            "1002"
+          ]
+        },
+        "description": "Solicitação utilizada para excluir um produto do estoque pelo seu ID."
+      },
+      "response": []
+    }
+  ]
+}
