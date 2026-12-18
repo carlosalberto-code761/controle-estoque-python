@@ -8,7 +8,7 @@
   },
   "item": [
     {
-      "name": "New Request",
+      "name": "Consultar Produtos",
       "request": {
         "method": "GET",
         "header": [],
@@ -21,21 +21,7 @@
             }
           }
         },
-        "url": {
-          "raw": "http://127.0.0.1:8000/produtos/.",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "8000",
-          "path": [
-            "produtos",
-            "."
-          ]
-        }
+        "url": "http://127.0.0.1:8000/produtos/"
       },
       "response": [
         {
@@ -160,6 +146,52 @@
           ]
         },
         "description": "Solicitação utilizada para excluir um produto do estoque pelo seu ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar Produto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/produtos/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Produto Teste Postman\",\n  \"preco\": 50.0,\n  \"quantidade\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar Produto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/produtos/1002",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Produto Teste Atualizado\",\n  \"preco\": 75.0,\n  \"quantidade\": 15\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
       },
       "response": []
     }
