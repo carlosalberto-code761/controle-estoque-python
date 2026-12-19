@@ -1,25 +1,18 @@
 
-from database.banco.conexao import conectar
+from database.banco.conexao import criar_sessao
+from produtos.modelo import Produto
 
 
 def cadastrar_produto(nome, preco, quantidade):
 
-    conexao = None
+    sessao = None
 
     try:
-        conexao = conectar()
-        cursor = conexao.cursor()
+        sessao = criar_sessao()
 
-        cursor.execute(
-            """
-            SELECT id
-            FROM dbo.produtos
-            WHERE nome = ?
-            """,
-            (nome,)
-        )
-
-        produto_existente = cursor.fetchone()
+        produto_existente = sessao.query(Produto).filter(
+            Produto.nome == nome
+        ).first()
 
         if produto_existente:
             return {
@@ -28,29 +21,30 @@ def cadastrar_produto(nome, preco, quantidade):
                 "dados": None
             }
 
-        cursor.execute(
-            """
-            INSERT INTO dbo.produtos (nome, preco, quantidade)
-            VALUES (?, ?, ?)
-            """,
-            (nome, preco, quantidade)
+        novo_produto = Produto(
+            nome=nome,
+            preco=preco,
+            quantidade=quantidade
         )
 
-        conexao.commit()
+        sessao.add(novo_produto)
+        sessao.commit()
+        sessao.refresh(novo_produto)
 
         return {
             "sucesso": True,
             "mensagem": "Produto cadastrado com sucesso.",
             "dados": {
-                "nome": nome,
-                "preco": preco,
-                "quantidade": quantidade
+                "id": novo_produto.id,
+                "nome": novo_produto.nome,
+                "preco": float(novo_produto.preco),
+                "quantidade": novo_produto.quantidade
             }
         }
 
     except Exception as erro:
-        if conexao:
-            conexao.rollback()
+        if sessao:
+            sessao.rollback()
 
         return {
             "sucesso": False,
@@ -59,43 +53,33 @@ def cadastrar_produto(nome, preco, quantidade):
         }
 
     finally:
-        if conexao:
-            conexao.close()
+        if sessao:
+            sessao.close()
 
 
 def listar_produtos():
 
-    conexao = None
+    sessao = None
 
     try:
-        conexao = conectar()
-        cursor = conexao.cursor()
+        sessao = criar_sessao()
 
-        cursor.execute(
-            """
-            SELECT id, nome, preco, quantidade
-            FROM dbo.produtos
-            ORDER BY id
-            """
-        )
+        produtos = sessao.query(Produto).order_by(Produto.id).all()
 
-        resultados = cursor.fetchall()
-        produtos = []
+        lista_produtos = []
 
-        for linha in resultados:
-            produto = {
-                "id": linha[0],
-                "nome": linha[1],
-                "preco": float(linha[2]),
-                "quantidade": linha[3]
-            }
-
-            produtos.append(produto)
+        for produto in produtos:
+            lista_produtos.append({
+                "id": produto.id,
+                "nome": produto.nome,
+                "preco": float(produto.preco),
+                "quantidade": produto.quantidade
+            })
 
         return {
             "sucesso": True,
             "mensagem": "Produtos consultados com sucesso.",
-            "dados": produtos
+            "dados": lista_produtos
         }
 
     except Exception as erro:
@@ -106,50 +90,61 @@ def listar_produtos():
         }
 
     finally:
-        if conexao:
-            conexao.close()
+        if sessao:
+            sessao.close()
 
 
 def atualizar_produto(id_produto, nome, preco, quantidade):
 
-    conexao = None
+    sessao = None
 
     try:
-        conexao = conectar()
-        cursor = conexao.cursor()
+        sessao = criar_sessao()
 
-        cursor.execute(
-            """
-            UPDATE dbo.produtos
-            SET nome = ?, preco = ?, quantidade = ?
-            WHERE id = ?
-            """,
-            (nome, preco, quantidade, id_produto)
-        )
+        produto = sessao.query(Produto).filter(
+            Produto.id == id_produto
+        ).first()
 
-        if cursor.rowcount == 0:
+        if not produto:
             return {
                 "sucesso": False,
                 "mensagem": "Produto não encontrado.",
                 "dados": None
             }
 
-        conexao.commit()
+        outro_produto = sessao.query(Produto).filter(
+            Produto.nome == nome,
+            Produto.id != id_produto
+        ).first()
+
+        if outro_produto:
+            return {
+                "sucesso": False,
+                "mensagem": "Já existe outro produto com esse nome.",
+                "dados": None
+            }
+
+        produto.nome = nome
+        produto.preco = preco
+        produto.quantidade = quantidade
+
+        sessao.commit()
+        sessao.refresh(produto)
 
         return {
             "sucesso": True,
             "mensagem": "Produto atualizado com sucesso.",
             "dados": {
-                "id": id_produto,
-                "nome": nome,
-                "preco": preco,
-                "quantidade": quantidade
+                "id": produto.id,
+                "nome": produto.nome,
+                "preco": float(produto.preco),
+                "quantidade": produto.quantidade
             }
         }
 
     except Exception as erro:
-        if conexao:
-            conexao.rollback()
+        if sessao:
+            sessao.rollback()
 
         return {
             "sucesso": False,
@@ -158,46 +153,45 @@ def atualizar_produto(id_produto, nome, preco, quantidade):
         }
 
     finally:
-        if conexao:
-            conexao.close()
+        if sessao:
+            sessao.close()
 
 
 def excluir_produto(id_produto):
 
-    conexao = None
+    sessao = None
 
     try:
-        conexao = conectar()
-        cursor = conexao.cursor()
+        sessao = criar_sessao()
 
-        cursor.execute(
-            """
-            DELETE FROM dbo.produtos
-            WHERE id = ?
-            """,
-            (id_produto,)
-        )
+        produto = sessao.query(Produto).filter(
+            Produto.id == id_produto
+        ).first()
 
-        if cursor.rowcount == 0:
+        if not produto:
             return {
                 "sucesso": False,
                 "mensagem": "Produto não encontrado.",
                 "dados": None
             }
 
-        conexao.commit()
+        dados_produto = {
+            "id": produto.id,
+            "nome": produto.nome
+        }
+
+        sessao.delete(produto)
+        sessao.commit()
 
         return {
             "sucesso": True,
             "mensagem": "Produto excluído com sucesso.",
-            "dados": {
-                "id": id_produto
-            }
+            "dados": dados_produto
         }
 
     except Exception as erro:
-        if conexao:
-            conexao.rollback()
+        if sessao:
+            sessao.rollback()
 
         return {
             "sucesso": False,
@@ -206,6 +200,7 @@ def excluir_produto(id_produto):
         }
 
     finally:
-        if conexao:
-            conexao.close()
+        if sessao:
+            sessao.close()
+
 
